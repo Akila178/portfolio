@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akila Vijayakumar — Software Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1B2D;
+    --ink-panel:#142036;
+    --ink-panel-2:#16243B;
+    --paper:#E9E4D2;
+    --paper-2:#F1ECDF;
+    --gold:#C99A44;
+    --gold-bright:#E0B45E;
+    --teal:#5E8C82;
+    --text-light:#EDE7D8;
+    --text-muted:#A9B0BE;
+    --text-dark:#14213A;
+    --text-dark-muted:#4A5468;
+    --line:rgba(237,231,216,0.16);
+    --line-strong:rgba(237,231,216,0.30);
+    --font-mono:'IBM Plex Mono', monospace;
+    --font-body:'IBM Plex Serif', serif;
+    --radius:3px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text-light);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--gold); color:var(--ink);}
+
+  :focus-visible{
+    outline:2px solid var(--gold-bright);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:880px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ===== Background ledger lines ===== */
+  .ledger-bg{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 38px,
+      
+    );
+    opacity:0.5;
+    z-index:0;
+  }
+
+  body > *{position:relative; z-index:1;}
+
+  /* ===== Header / Statement head ===== */
+  header.statement-head{
+    padding:64px 0 40px;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    margin:0 0 18px;
+  }
+  .eyebrow::before{content:"§ ";}
+  h1.name{
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:clamp(34px, 6vw, 54px);
+    letter-spacing:0.01em;
+    margin:0 0 10px;
+    color:var(--text-light);
+    line-height:1.05;
+  }
+  .role-line{
+    font-family:var(--font-body);
+    font-style:italic;
+    font-size:19px;
+    color:var(--text-muted);
+    margin:0 0 28px;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 22px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--text-muted);
+  }
+  .meta-row a{
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .meta-row a:hover{
+    color:var(--gold-bright);
+    border-color:var(--gold-bright);
+  }
+
+  /* ===== Hero stat totals ===== */
+  .totals{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--line-strong);
+    border:1px solid var(--line-strong);
+    margin:40px 0 0;
+  }
+  .total-cell{
+    background:var(--ink);
+    padding:24px 20px;
+    text-align:left;
+  }
+  .total-cell .num{
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:clamp(22px, 3.4vw, 30px);
+    color:var(--gold-bright);
+    display:block;
+    margin-bottom:6px;
+  }
+  .total-cell .label{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  /* ===== Sections ===== */
+  section{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+  .section-label{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    margin:0 0 28px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line-strong);
+  }
+
+  .summary-text{
+    font-size:18px;
+    color:var(--text-light);
+    max-width:640px;
+    font-weight:400;
+  }
+  .summary-text em{
+    color:var(--gold-bright);
+    font-style:normal;
+    font-weight:500;
+  }
+
+  /* ===== Asset ledger (skills) ===== */
+  .asset-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:28px 40px;
+  }
+  .asset-group .asset-label{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin:0 0 12px;
+  }
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:6px 12px;
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    color:var(--text-light);
+    background:var(--ink-panel-2);
+  }
+
+  /* ===== Receipt / ledger-entry cards ===== */
+  .receipt{
+    background:var(--paper-2);
+    color:var(--text-dark);
+    border-radius:2px;
+    position:relative;
+    padding:30px 32px 26px;
+    margin-bottom:28px;
+    box-shadow:0 18px 40px -22px rgba(0,0,0,0.55);
+  }
+  .receipt:last-child{margin-bottom:0;}
+  .receipt::before,
+  .receipt::after{
+    content:"";
+    position:absolute;
+    left:0; right:0;
+    height:10px;
+    background:
+      radial-gradient(circle at 8px 50%, var(--ink) 5px, transparent 5.5px) repeat-x;
+    background-size:18px 10px;
+  }
+  .receipt::before{top:-5px;}
+  .receipt::after{bottom:-5px; transform:rotate(180deg);}
+
+  .receipt-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:10px;
+    border-bottom:1px dashed rgba(20,33,58,0.25);
+    padding-bottom:16px;
+    margin-bottom:16px;
+  }
+  .receipt-ref{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    color:var(--text-dark-muted);
+  }
+  .stamp{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal);
+    border:1.5px solid var(--teal);
+    border-radius:20px;
+    padding:4px 12px;
+    transform:rotate(-3deg);
+    white-space:nowrap;
+  }
+  .role-title{
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:19px;
+    color:var(--text-dark);
+    margin:0 0 4px;
+  }
+  .role-org{
+    font-family:var(--font-body);
+    font-style:italic;
+    font-size:15.5px;
+    color:var(--text-dark-muted);
+    margin:0 0 2px;
+  }
+  .role-period{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--text-dark-muted);
+  }
+  .line-items{
+    list-style:none;
+    margin:18px 0 0;
+    padding:0;
+  }
+  .line-items li{
+    display:flex;
+    gap:10px;
+    font-size:15px;
+    color:var(--text-dark);
+    padding:7px 0;
+    border-bottom:1px solid rgba(20,33,58,0.08);
+  }
+  .line-items li:last-child{border-bottom:none;}
+  .line-items li::before{
+    content:"✓";
+    font-family:var(--font-mono);
+    color:var(--teal);
+    font-weight:700;
+    flex-shrink:0;
+  }
+
+  /* ===== Education rows ===== */
+  .edu-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px 20px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .edu-row:last-child{border-bottom:none;}
+  .edu-main .edu-degree{
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:15.5px;
+    color:var(--text-light);
+    margin:0 0 3px;
+  }
+  .edu-main .edu-school{
+    font-size:14.5px;
+    font-style:italic;
+    color:var(--text-muted);
+  }
+  .edu-side{
+    text-align:right;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--text-muted);
+  }
+  .edu-side .gold-badge{
+    display:inline-block;
+    margin-top:4px;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--ink);
+    background:var(--gold-bright);
+    padding:3px 9px;
+    border-radius:20px;
+    font-weight:600;
+  }
+
+  /* ===== Project tags ===== */
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:14px;
+  }
+  .tag{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    padding:4px 10px;
+    border-radius:20px;
+    background:rgba(94,140,130,0.12);
+    color:var(--teal);
+    border:1px solid rgba(94,140,130,0.4);
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    padding:60px 0 70px;
+  }
+  .declaration{
+    font-family:var(--font-body);
+    font-style:italic;
+    font-size:14.5px;
+    color:var(--text-muted);
+    border-top:1px dashed var(--line-strong);
+    padding-top:24px;
+    margin-bottom:32px;
+  }
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .cta{
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:var(--radius);
+    border:1px solid var(--gold);
+    color:var(--ink);
+    background:var(--gold-bright);
+    font-weight:600;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta.secondary{
+    background:transparent;
+    color:var(--text-light);
+    border-color:var(--line-strong);
+  }
+  .cta:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px -10px rgba(224,180,94,0.5);
+  }
+  .status-line{
+    margin-top:30px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+  .status-line::before{content:"● "; }
+
+  /* ===== Reveal animation ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width:640px){
+    .totals{grid-template-columns:1fr;}
+    .asset-grid{grid-template-columns:1fr;}
+    header.statement-head{padding:48px 0 32px;}
+    section{padding:48px 0;}
+    .receipt{padding:24px 20px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="ledger-bg" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header class="statement-head">
+ <h4 class="name">Hi I'm </h4>
+     <h1 class="name" id="typing-name"></h1>
+    <p class="role-line">Software Developer</p>
+    <div class="meta-row">
+      <span>Thiruvarur, Tamil Nadu</span>
+      <a href="mailto:akilabsccs1@gmail.com">akilabsccs1@gmail.com</a>
+      <a href="tel:+919361265165">+91 9361265165</a>
+      <a href="https://www.linkedin.com/in/akilavijayakumarmsc1/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+
+    <div class="totals reveal">
+      <div class="total-cell">
+        <span class="label">Experience</span>
+        <span class="num">1 YEAR</span>
+        <span class="label">(20, march 2025 - 07, April 2026)</span>
+      </div>
+      <div class="total-cell">
+        <span class="label">Qualification</span>
+        <span class="num">84.3%</span>
+        <span class="label">MSc CS — Gold Medalist</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="summary">
+    <p class="section-label">profile Summary</p>
+    <p class="summary-text reveal">
+      A software developer with one year experience in the FinTech payment-processing domain, building
+      <em>backend systems in Perl and Golang</em> that move and reconcile real transactions.
+      Comfortable in Linux environments, confident with SQL, and solve production issue and debugging, Now Looking for a better place where
+      improve my career and knowledge.
+    </p>
+  </section>
+
+  <section id="assets">
+    <p class="section-label">Skills</p>
+    <div class="asset-grid">
+      <div class="asset-group reveal">
+        <p class="asset-label">Programming Languages</p>
+        <div class="chip-row">
+          <span class="chip">Golang</span>
+          <span class="chip">Perl</span>
+          <span class="chip">Python</span>
+        </div>
+      </div>
+      <div class="asset-group reveal">
+        <p class="asset-label">Web Technologies</p>
+        <div class="chip-row">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+        </div>
+      </div>
+      <div class="asset-group reveal">
+        <p class="asset-label">Database</p>
+        <div class="chip-row">
+          <span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="asset-group reveal">
+        <p class="asset-label">Tools &amp; Environment and Tools</p>
+        <div class="chip-row">
+          <span class="chip">Linux</span>
+          <span class="chip">MS Word</span>
+          <span class="chip">MS Excel</span>
+          <span class="chip">MS PowerPoint</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="section-label">Experience and achievements</p>
+
+    <div class="receipt reveal">
+      <div class="receipt-top">
+        <span class="stamp">Verified</span>
+      </div>
+      <h3 class="role-title">Software Developer</h3>
+      <p class="role-org">Novalnet e-Solutions Pvt. Ltd. — FinTech, Payment Service Provider, Chennai</p>
+      <p class="role-period">20 Mar 2025 – 07 Apr 2026 (1 year)</p>
+
+      <ul class="line-items">
+        <li>Developed and maintained backend scripts in Perl and Golang for payment processing and allocation systems</li>
+        <li>Worked across the FinTech accounting domain, handling secure transaction workflows and reconciliation</li>
+        <li>Built an internal chatbot that converts user queries into SQL, letting support staff pull data without direct database access</li>
+        <li>Enforced data-security compliance through controlled, restricted query mechanisms</li>
+        <li>Improved payment allocation accuracy and cut down manual intervention</li>
+        <li>Owned production support — issue analysis, debugging, and resolution</li>
+        <li>Handled client and support email communication, and collaborated across support, accounting, and development teams</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education">
+    <p class="section-label">Education</p>
+
+    <div class="edu-row reveal">
+      <div class="edu-main">
+        <p class="edu-degree">MSc Computer Science</p>
+        <p class="edu-school">Thiru.Vi.Ka Govt Arts College, Bharathidasan University, Thiruvarur</p>
+      </div>
+      <div class="edu-side">
+        2022 – 2024<br>
+        84.3%
+        <span class="gold-badge">Gold Medalist</span>
+      </div>
+    </div>
+
+    <div class="edu-row reveal">
+      <div class="edu-main">
+        <p class="edu-degree">BSc Computer Science</p>
+        <p class="edu-school">Netaji Subhas Chandra Bose Arts &amp; Science College, Thiruvarur</p>
+      </div>
+      <div class="edu-side">
+        2019 – 2022<br>
+        91.7%
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label">Project Files</p>
+
+    <div class="receipt reveal">
+      <div class="receipt-top">
+        <span class="receipt-ref">1.IMAGE PROCESSING</span>
+        <span class="stamp">Closed</span>
+      </div>
+      <h3 class="role-title">Detection &amp; Removal of Cracks in Digitized Paintings</h3>
+      <p class="role-org">Academic image-processing project</p>
+      <ul class="line-items">
+        <li>Built an image-processing pipeline to detect and remove cracks in digitized paintings</li>
+        <li>Applied top-hat transform and neural networks for crack detection</li>
+        <li>Improved restoration accuracy and overall image quality</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Image Processing</span>
+        <span class="tag">Neural Networks</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="receipt reveal">
+      <div class="receipt-top">
+        <span class="receipt-ref">2.WEB APPLICATION</span>
+        <span class="stamp">Closed</span>
+      </div>
+      <h3 class="role-title">Crime Reporting System</h3>
+      <p class="role-org">Web application for reporting &amp; tracking complaints</p>
+      <ul class="line-items">
+        <li>Built a web app for the public to report and manage crime complaints</li>
+        <li>Designed the frontend in PHP, backed by a MySQL database</li>
+        <li>Let users submit and track complaint status efficiently</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">PHP</span>
+        <span class="tag">MySQL</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="declaration">
+      I hereby declare that the details on this statement are true and correct to the best of my
+      knowledge — and that I'm ready to put them to work for your team.
+    </p>
+    <div class="cta-row">
+      <a class="cta" href="mailto:akilabsccs1@gmail.com">Email Me</a>
+      <a class="cta secondary" href="https://www.linkedin.com/in/akilavijayakumarmsc1/" target="_blank" rel="noopener">View LinkedIn</a>
+      <a class="cta secondary" href="tel:+919361265165">Call +91 9361265165</a>
+    </div>
+    <p class="status-line">Open to new opportunities · Available immediately</p>
+  </footer>
+
+</div>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+<script>
+const text = "Akila Vijayakumar";
+let i = 0;
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typing-name").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 70);
+  }
+}
+
+window.onload = function () {
+  typeWriter();
+};
+</script>
+
+</body>
+</html>
